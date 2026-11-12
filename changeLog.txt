@@ -678,6 +678,7 @@ en0.5.9-6@home update novelReader to v0.7 优化记忆显示到顶部中间 [202
 en0.5.9-7@home update novelReader to v0.8 微调 [2026/10/25]
 en0.5.9-8@home update novelReader to v0.9 微调 [2026/10/28]
 	听力/ HP 4_19: 61%, txt 29.353
+en0.5.9-9@home 微调css; 开始阅读En 小说 [2026/11/12]
 #
 #
 # commited local

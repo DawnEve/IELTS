@@ -46,10 +46,12 @@ body{
 
 .card .bingo{
 	display:block; 
-	padding-left:5px; 
+	padding-left:5px;
+	margin-bottom:10px;
 	color:#BBB;
 	/*rgba(248,118,109,0.5);
 	*/
+	font-family: Arial, "微软雅黑";
 	border-left:5px solid #eee;
 }
 
