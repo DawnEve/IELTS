@@ -83,7 +83,6 @@ cet:http://edu.sina.com.cn/zt_d/20180616etc/
 
 ====================================
 英文电子书 
-http://www.kids4classics.com
 https://www.gutenberg.org
 ====================================
 > en0.2.8 加自己的图，更新wechat句子。
@@ -678,16 +677,17 @@ en0.5.9-6@home update novelReader to v0.7 优化记忆显示到顶部中间 [202
 en0.5.9-7@home update novelReader to v0.8 微调 [2026/10/25]
 en0.5.9-8@home update novelReader to v0.9 微调 [2026/10/28]
 	听力/ HP 4_19: 61%, txt 29.353
+	* 小说阅读器，进度写到 local storage，实现刷新后or再次打开自动定位
 en0.5.9-9@home 微调css; 开始阅读En 小说 [2026/11/12]
 en0.6.0-0@home add new txt: Nvidia [2026/11/12]
+en0.6.0-1@home 听力/ HP 4_19: 66% [2026/11/15]
 #
 #
 # commited local
 # ----------------> push to github: dawneve master
 
 
-todo:
-* 小说阅读器，进度写到url，实现刷新后定位
+
 
 
 
