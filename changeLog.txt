@@ -684,6 +684,7 @@ en0.6.0-1@home 听力/ HP 4_19: 66% [2026/11/15]
 en0.6.0-2@home update dawnDict网页词典 to curl [2026/12/5]
 	听力/ HP 4_19: 73%
 	add txt 巴菲特去世
+en0.6.0-3@home update IPA [2026/12/5]
 #
 #
 # commited local
