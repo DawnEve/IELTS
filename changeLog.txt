@@ -685,6 +685,8 @@ en0.6.0-2@home update dawnDict网页词典 to curl [2026/12/5]
 	听力/ HP 4_19: 73%
 	add txt 巴菲特去世
 en0.6.0-3@home update IPA [2026/12/5]
+en0.6.0-4@home 根据AI建议改版首页 [2026/12/5]
+	调整首页导航; 新增method目录;
 #
 #
 # commited local
@@ -711,11 +713,12 @@ en0.6.0-3@home update IPA [2026/12/5]
 |- reading/
 |- writting/
 
-|- plan/  学习计划
-|- NCE/ 新概念
 |- word/  单词
+|- NCE/   新概念
+|- en/    * 公众号/英文杂志目录
 
-|- en/    公众号/英文杂志目录
+|- plan/    学习计划
+|- method/  学习方法 ing
 
 小工具:
 |- dict/  背单词 本地 python webapp

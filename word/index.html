@@ -2,21 +2,39 @@
 <head>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf8" />
 	<title>怎么背单词? | 英语读报 - 保鲜英文，备考英语！</title>
-	<link rel="stylesheet" type="text/css" href="/en/css/links.css">
+	<link rel="stylesheet" type="text/css" href="/static/css/main.css">
+	<script src="/static/js/main.js"></script>
 <style>
-.footer{height:100px; text-align:center;}
+html, body, h1{
+	margin:0;
+	padding:0;
+}
+
+a{font-weight: normal;}
+#nav a{font-weight: bold;}
+
 .list{background:black; color:white; padding:5px;}
 .item ol.word{border:2px dashed #eee; background:#eee; margin:20px 0;}
 .blackBg{ background: black; color: white;}
 .blackBg h3{border-bottom:1px dotted #666; margin-bottom:0;}
 
-.menu{ background:#fff; padding:5px; 
+.menu{
+	background:#fff; padding:5px;
 	border-bottom:1px solid #aaa; border-right:1px solid #aaa;
 	border-radius:5px;
 	margin-bottom:15px;
 }
-.menu a{ background:#eee; padding:5px;}
-.menu a:hover{ background:#44B549; color:#fff; padding:5px;}
+.menu a{
+	background:#eee;
+	padding:1px 5px;
+	border-radius:3px;
+	margin:0px;
+	color: #44B549;
+	font-weight: normal;
+	line-height:1.6;
+}
+.menu a:hover{ background:#44B549; color:#fff;}
+
 
 .menu a.local{ color:#eb7350; }
 .menu a.local:hover{ background:#eb7350; color:white; }
@@ -27,14 +45,25 @@
     padding-inline-start: 10px;
 }
 .blackBg ul li:hover{background:#666;}
+.wrap .blackBg h3 {
+	background:#000;
+    /*
+	border-bottom: 1px dotted #666;
+    margin-bottom: 0;
+	*/
+}
+
 </style>
 </head>
 
 <body>
 <div class=wrap>
-	<h1>English Vocabulary <span class=small> <a href="/en">英语读报</a> - 单词记忆研究所
-en0.0.4
+	<h1>English Vocabulary <span class=version> 单词记忆研究所
+v0.0.5
 </span></h1>
+
+
+<div id='nav'></div>
 
 
 <div class=menu>
@@ -48,7 +77,8 @@ en0.0.4
 	<a target="_blank" href="https://www.macmillandictionary.com/dictionary/british/otherwise">麦克</a>
 	<a target="_blank" href="https://www.dictionary.com/browse/otherwise">dict</a>
 	<a target="_blank" href="https://www.thefreedictionary.com/otherwise">freeDict</a>
-	| 
+	|
+	<br>
 	<a target="_blank" href="http://dict.youdao.com/w/eng/nevertheless/#keyfrom=dict2.index">有道</a>
 	<a target="_blank" href="https://fanyi.baidu.com/#en/zh/nevertheless">百度</a>
 	<a target="_blank" href="https://cn.bing.com/dict/search?q=nevertheless">必应词典</a>
