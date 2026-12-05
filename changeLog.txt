@@ -681,6 +681,9 @@ en0.5.9-8@home update novelReader to v0.9 微调 [2026/10/28]
 en0.5.9-9@home 微调css; 开始阅读En 小说 [2026/11/12]
 en0.6.0-0@home add new txt: Nvidia [2026/11/12]
 en0.6.0-1@home 听力/ HP 4_19: 66% [2026/11/15]
+en0.6.0-2@home update dawnDict网页词典 to curl [2026/12/5]
+	听力/ HP 4_19: 73%
+	add txt 巴菲特去世
 #
 #
 # commited local

@@ -25,7 +25,7 @@ CREATE TABLE IF NOT EXISTS sentences (
 );
 """;
 
-sql_create_table_index="CREATE INDEX idx_sentences_sentence ON sentences(sentence);";
+sql_create_table_index="CREATE INDEX IF NOT EXISTS idx_sentences_sentence ON sentences(sentence);";
 
 
 # 2.预处理器（每天/周/启动 跑一次）
@@ -61,11 +61,13 @@ def init_DB(force_new_table=0):
     # 新建表: 是否强制新建表。默认不强制，但是没有表会新建
     if(force_new_table==1):
         cur.execute("DROP TABLE IF EXISTS sentences")
-
-        cur.execute(sql_create_table);
-        cur.execute(sql_create_table_index);
-        # delete_path():    cur.execute("DELETE FROM sentences WHERE path=?", (path_str,))
         conn.commit()
+
+    # 无论如何都确保表存在（IF NOT EXISTS 幂等）
+    cur.execute(sql_create_table)
+    cur.execute(sql_create_table_index)
+    # delete_path():    cur.execute("DELETE FROM sentences WHERE path=?", (path_str,))
+    conn.commit()
     
     # 逐个txt文件扫描
     print("-> incremental add to sqlite DB: /dict/dustbin/txt_sentences.db")

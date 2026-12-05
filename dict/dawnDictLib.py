@@ -15,21 +15,20 @@ import time
 class DBUtil():
     """mysql 辅助工具"""
     _db=None
+    _config = {
+        'host':"localhost",
+        'port':3306,
+        'username':"root",
+        'password':'',
+        'database':"wang",
+        'charset':"utf8"
+    }
     #在这里配置自己的SQL服务器
     _config_Y = {
         'host':"y.biomooc.com",
         'port':7070,
         'username':"root",
         'password':'123456',
-        'database':"wang",
-        'charset':"utf8"
-    }
-    # s3 english
-    _config_L = {
-        'host':"localhost",
-        'port':3306,
-        'username':"root",
-        'password':'',
         'database':"wang",
         'charset':"utf8"
     }
@@ -42,7 +41,7 @@ class DBUtil():
         'database':"wang",
         'charset':"utf8"
     }
-    _config = _config_J1;
+    _config = _config;
     
     #返回db，方便使用函数
     def db(self):

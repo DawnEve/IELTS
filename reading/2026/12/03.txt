@@ -1,0 +1,29 @@
+economist | Unpacking Warren Buffett’s remarkable record
+<span class=light>Dec 03, 2026 | 730 words
+Photograph: Mark Seliger/AUGUST | Dec 2nd 2026 | 5 min read</span>
+<b>He knew what to value. Usually, the market came to agree</b>
+
+The old man knew he had much to be grateful for. Kindness “compounds”, Warren Buffett wrote in a brief Thanksgiving note, a fortnight before his death. His returns have, too. Berkshire Hathaway, the holding company he ran from Omaha, Nebraska, has returned 19.7% per year since 1964, against 10.5% for America’s benchmark S&P 500 equity index. Thanks to compounding and patience, two forces Mr Buffett understood better than almost anyone, the gap added up.
+
+A dollar invested in Berkshire in 1964 would be worth about $61,000 today, versus $455 for the S&P 500. No stock-picker could match him. Berkshire’s information ratio (how much it beat the market, accounting for volatility) was the highest for any stock or mutual fund with a history of 40 years or more.
+
+Was it luck? Someone has to come out top in any contest—even a coin-flipping competition. But imagine, Mr Buffett mused, that of the top few hundred coin-flipping orangutans in America, 40 came from a zoo in Omaha. “You would probably go out and ask the zookeeper about what he’s feeding them, whether they had special exercises, what books they read, and who knows what else.”
+
+Mr Buffett feasted on value investing: picking up “cigar butts”, companies that may not have been all that impressive, but had one good “puff” left in them. These were businesses that the market valued much too cheaply relative to the assets they held. Mr Buffett pointed out that a clutch of value disciples achieved spectacular returns in the second half of the 20th century by, like him, poring over the guts of companies’ financials.
+
+Since around 2000 Berkshire’s returns have been not far off what was offered by a simple value strategy—buying stocks with a high book value relative their market capitalisation, and selling those with a low one. Researchers at AQR, an investing firm, and Copenhagen Business School argued in 2013 that the full history of Mr Buffett’s market-beating returns could be cheaply replicated by two mechanical value-adjacent strategies, plus leverage. And besting markets gets harder the more money you have. Now Berkshire is one of only a small clutch of non-technology firms worth more than $1trn; America’s third-largest property-and-liability insurer; and owner of around 200 businesses.
+
+Markets have got cleverer, too. Mr Buffett once stated confidently that value investing had a lasting edge, thanks to that “perverse human characteristic that likes to make easy things difficult”. But over the past decade and a half, value strategies have underperformed the market, for the first time in at least a century. The financial statements that Mr Buffett worked through so thoroughly can now be digested by a computer in seconds.
+
+But he was always more than simply a value investor. Leverage was one reason why. Early on, in the 1950s and 1960s, he borrowed no more than to lever his fund up to one-and-a-quarter-times with loans from banks and brokers. Later he bought up insurers, whose “premiums now, claims later” business model offered a source of cheap capital, pioneering a version of the strategy adopted recently by private-equity behemoths such as Apollo. This insurance “float”, he said, “is wonderful—if it doesn’t come at a high price”.
+
+He moved well past cigar butts, too, sizing up well-run businesses with a clear competitive advantage. He loved Coca-Cola, both to drink (Cherry Coke was his poison) and to own. “If you gave me $100bn and said take away the soft drink leadership of Coca-Cola in the world, I’d give it back to you and say it can’t be done,” he said. He admired Don Keough, president of Coca-Cola in the 1980s who made a shrewd retreat after divisively changing the recipe to “New Coke”. Mr Keough knew to back down, Mr Buffett recalled, when customer letters addressed to “Supreme Idiot” began hitting his desk. During the global financial crisis of 2007-09 Mr Buffett’s habit of sitting on a mountain of cash proved handy. He injected capital into Goldman Sachs, a bank, in 2008 and made out like a bandit.
+
+He was wary of hard-to-value businesses, especially in technology. That spared Berkshire a thumping when the dotcom bubble burst in 2000. But he also stuck to old-fashioned industries like banking, oil and retail even as tech has soared in recent years. The one great exception was Apple. Mr Buffett saw early that the iPhone-maker had Coke-like branding power. A chunky Apple stake helped Berkshire keep pace with the S&P 500, in a so-so market for its other businesses.
+
+Berkshire has steered clear of the artificial-intelligence boom, barring a late bet last year on Alphabet, Google’s parent company. If the AI trade sours, as Wall Street increasingly fears it could, Berkshire would have ample use for its cash pile, currently worth about a third of its $1.2trn market value. If one of his favourite indicators is right, his successor, Greg Abel, may soon have a chance. Mr Buffett liked to gauge market froth by comparing the value of listed equities with annual economic output. For most of his career the ratio sat well below one. In the dotcom bubble it peaked at 1.5 or so. Today it is closer to 2.5.
+
+Even if AI obviates such gauges, his ideas will endure. AI bulls are now wondering what businesses could possibly stay profitable if superintelligence lets anyone build up a rival from scratch. In such a world, he would no doubt contend, lots of people will still be sipping Coca-Cola.
+<span class=light>
+https://www.economist.com/finance-and-economics/2026/12/02/unpacking-warren-buffetts-remarkable-record
+</span>

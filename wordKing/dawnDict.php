@@ -65,10 +65,40 @@ $url="https://cn.bing.com/dict/SerpHoverTrans?q=".$word; //必应词典
 #$url="http://dict.youdao.com/w/eng/".$word."/#keyfrom=dict2.index";
 
 
+
+/**
+ * 用 cURL 发起 GET 请求，失败返回 false
+ *
+ * @param string $url     请求地址
+ * @param int    $timeout 超时秒数
+ * @return string|false   成功返回响应体，失败返回 false
+ */
+function http_get($url, $timeout = 10)
+{
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, $url);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_TIMEOUT, $timeout);
+    curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36');
+    // 本地开发环境临时关闭 SSL 校验；上线请删掉这两行或改为 true
+    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+    curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+
+    $res = curl_exec($ch);
+    if ($res === false) {
+        error_log('curl error: ' . curl_error($ch) . ' url=' . $url);
+        $res = false;
+    }
+    curl_close($ch);
+
+    return $res;
+}
+
+
 //返回结果
 $data['url']=$url;
-$data['res']=file_get_contents($url); //only http, no https
-
+//$data['res']=file_get_contents($url); //only http, no https
+$data['res'] = http_get($url);
 
 
 echo json_encode($data);
