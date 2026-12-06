@@ -57,13 +57,16 @@ window.onload=function(){
 			console.log(url, location.pathname, aA[0].href)
 			*/
 			var keyword=location.pathname.split(/\//)[1]; // get keyword from path;
-
+			
 			if(url.search('.html')==-1){
 				aA[0].setAttribute('class',"current")
 				return '';
 			}
 			for(var i=0; i<aA.length; i++){
-				if(aA[i].href==url || aA[i].href.search(keyword) !=-1 ){
+				var data=aA[i].getAttribute("data");
+				//console.log( ">> data=", data)
+				//if(aA[i].href==url || aA[i].href.search(keyword) !=-1 ){
+				if(keyword == data ){
 					aA[i].setAttribute('class',"current")
 					break;
 				}
