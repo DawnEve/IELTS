@@ -38,6 +38,7 @@ a.external_link::before {
 p.grey a {
     color: grey;
 }
+.light{color:#555;}
 
 .wrap div{ /*padding:5px; border:1px dashed #ccc; */ margin:20px 0;}
 .wrap div h2{
@@ -145,6 +146,7 @@ blockquote.green{
     border-left: 5px solid #4F8A10;
 }
 
+
 .footer {
     background: #000;
     color: #fff;
@@ -156,6 +158,10 @@ blockquote.green{
 	min-height:100px;
 }
 
+.footer a{
+    font-weight: normal;
+    color:#4F8A10;
+}
 
 
 

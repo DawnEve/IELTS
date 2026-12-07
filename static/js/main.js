@@ -77,4 +77,20 @@ window.onload=function(){
 		},
 		type: "text"
 	})
+
+	//insert footer
+	ajax({
+		method:"get",
+		url:"/static/footer.html",
+		data:{},
+		success:function(text){
+			if($('footer')){
+				$('footer').innerHTML=text
+			}
+		},
+		error: function(num){
+			console.log(text)
+		},
+		type: "text"
+	})
 }
