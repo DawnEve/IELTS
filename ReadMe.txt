@@ -113,7 +113,7 @@ http://dict.youdao.com/dictvoice?type=2&audio=repeat
 
 ==================================== 写
 仿写句子
-/writting.html
+/writing/
 
 自由仿写: 每个话题仿写30个句子，用到各个角度、各种句型。
 

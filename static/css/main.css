@@ -1,6 +1,19 @@
 div,body,h1,h2,h3,p{margin:0;padding:0;}
 body{background: rgb(244, 246, 249);}
-.wrap{margin:0 auto; width:800px; }
+.wrap{margin:0 auto; width:1080px; }
+
+.cols { display: flex; gap: 16px; align-items: flex-start; }
+.col-main { flex: 3; min-width: 0; }  /* 左 3/4 */
+.col-note { flex: 1; min-width: 0; }  /* 右 1/4 */
+.col-note .item {                      /* 右边笔记卡稍微区别于参考卡 */
+    background: #f4faf5;
+    border-left: 4px solid #2eb398;
+}
+@media (max-width: 900px) {            /* 窄屏自动堆叠，不挤 */
+    .cols { flex-direction: column; }
+}
+
+
 .current{background:#C80000;color:white; border-radius: 3px;}
 /*
 #2eb398 green

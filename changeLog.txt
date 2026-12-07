@@ -692,6 +692,8 @@ en0.6.0-6@home 更新文档 [2026/12/6]
 en0.6.0-7@home add footer.html on 首页 [2026/12/7]
 en0.6.0-8@home add footer.html to other page [2026/12/7]
 	听说读写移动到其目录中
+en0.6.0-9@home 纠正拼写错误 [2026/12/7]
+	考虑item支持左右分栏: css支持
 #
 #
 # commited local
@@ -716,7 +718,7 @@ en0.6.0-8@home add footer.html to other page [2026/12/7]
 |- listening/
 |- speaking/
 |- reading/
-|- writting/
+|- writing/
 
 |- word/  单词
 |- NCE/   新概念
