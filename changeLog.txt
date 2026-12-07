@@ -689,8 +689,9 @@ en0.6.0-4@home 根据AI建议改版首页 [2026/12/5]
 	调整首页导航; 新增method目录;
 en0.6.0-5@home 新增 IPA dir; 调整nav结构 [2026/12/6]
 en0.6.0-6@home 更新文档 [2026/12/6]
-	todo: 听说读写 首页还没放到其目录中
 en0.6.0-7@home add footer.html on 首页 [2026/12/7]
+en0.6.0-8@home add footer.html to other page [2026/12/7]
+	听说读写移动到其目录中
 #
 #
 # commited local
