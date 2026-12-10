@@ -360,7 +360,7 @@ Contact me: jimmymall at 163 dot com
 <div id=footer>
 	<p>
 		&copy;2017 -
-		2025
+		2027
 		<a target="_blank" href="/en">英语读报</a> 荣誉出品
 
 	</p>
@@ -790,7 +790,7 @@ window.onload=function(){
 		}
 		//ab复读，按c则continue，不再ab复读
 		//if ctrl+c, then do nothing
-		else if(key==67 & event.ctrlKey!=true){
+		else if(key==67 && !event.ctrlKey){
 			show('[c] continue to play')
 			clearInterval(Mstatus.timer1) //清除定时器
 			Mstatus['on']*=-1

@@ -16,13 +16,15 @@ v0.2.2 放小视频示例
 v0.2.3 上下箭头，去掉默认行为
 v0.2.4 add AB_tracker.js
 v0.2.5 update tracker
-v0.2.6 暂停需要两次 //todo
+v0.2.6 fix - 修复空格键需要按两次才能播放的问题 [2026.12.10]
+- 修复暂停状态、ready和计时刷新
+- 关闭 xgplayer 内置快捷键：keyShortcut: 'off'
+- 避免自定义键盘事件与播放器内置快捷键冲突
 
 # 版本号需要修改2个地方：本记录，还有页面顶部
 
 bug:
 - 上下箭头和音频高低有冲突，不好解决。先单击视频下区域，再键盘控制上下键可转为控制播放速度。
-- 有时候页面时间更新异常，可能和C键功能相关，不确定原因
 
 -->
   <style>
@@ -122,7 +124,7 @@ a:hover {text-decoration: underline;}
 <body>
 <div id='topTitle'>
 	<h2><a target=_blank href="/en" title="返回首页">Video ABplayer</a><span class=version>
-v0.2.5
+v0.2.6
 </span></h2>
 	<div class="hide">支持AB复读 听写神器</div>
 </div>
@@ -242,7 +244,7 @@ Contact me: QQ 314649593
 <div id=footer>
 	<p>
 		&copy;2017 -
-		2025
+		2027
 		<a target="_blank" href="/en">英语读报</a> 荣誉出品
 
 	</p>
@@ -356,7 +358,6 @@ https://v2.h5player.bytedance.com/config/#%E5%B0%81%E9%9D%A2%E5%9B%BE
 https://agrahn.gitlab.io/ABLoopPlayer/
 */
 
-
 // 创建 xgplayer 实例
 var player = new Player({
         id: 'player-container',
@@ -366,7 +367,8 @@ var player = new Player({
         //volume: 0.5,
         //mutex: true,
         //danmaku: false,
-        //hotkey: true,
+        //hotkey: false,   // 不是这个版本的
+		keyShortcut: 'off',   // 关键：关闭 xgplayer 自带热键
         //logo: '',
         //preload: 'auto',
 		videoInit: true, //显示视频首帧
@@ -385,11 +387,51 @@ var player = new Player({
 		defaultPlaybackRate: 1.0,
     });
 
+
+// 播放状态以 xgplayer 实际事件为准，不再手动翻转 Mstatus.on
+player.on('play', function () {
+	Mstatus.on = 1;
+});
+
+player.on('pause', function () {
+    Mstatus.on = -1;
+});
+
+
+player.on('ended', function () {
+	Mstatus.on = -1;
+	show('finish now, press Enter or Space key to play again');
+});
+
+// 等元数据加载完成后再设置 ready，和音频版 wavesurfer.ready 的逻辑一致
+/*
+player.on('loadedmetadata', function () {
+	Mstatus.duration = player.duration;
+	Mstatus.ready = 1;
+	show('ready now, press Enter or Space key to play');
+});
+*/
+player.on('canplay', function () {
+	Mstatus.ready = 1;
+	show('ready now, press Enter or Space key to play');
+});
+
+
 function initPlayer(videoUrl, isReport=1) {
 	//清除定时器
 	if('timer0' in Mstatus){
 		clearInterval(Mstatus.timer0);
 	}
+
+	//清除AB复读定时器，防止上传新视频后旧循环还在运行
+	if('timer1' in Mstatus){
+		clearInterval(Mstatus.timer1);
+	}
+
+	Mstatus.ready=0;
+	Mstatus.duration=0;
+	show("<span style='color:red'>loading ...</span>");
+
 
 	player.src=videoUrl;
 
@@ -422,7 +464,7 @@ function initPlayer(videoUrl, isReport=1) {
 			if($('speed').innerHTML!="Speed: "+ digital(spd)){
 				$('speed').innerHTML="Speed: "+ digital(spd);
 			}
-			//歌曲
+			//视频路径
 			if($('path').innerHTML!='VideoPath: '+Mstatus['video']){
 				$('path').innerHTML='VideoPath: '+Mstatus['video'];
 			}
@@ -432,23 +474,16 @@ function initPlayer(videoUrl, isReport=1) {
 		show('ready now, press Enter or Space key to play')
     //});
 
-	// 绑定播放结束事件
-    player.on('ended', function () {
-		Mstatus.on*=-1
-		show('finish now, press Enter or Space key to play again')
-        //player.currentTime = Mstatus.pointA;
-    });
 }
 
 
 // 暂停/继续播放
 function togglePause() {
-	if(Mstatus.on>0){
-		player.pause();
-	}else{
-		player.play();
-	}
-	Mstatus.on*=-1;
+    if (!player.paused) {
+        player.pause();
+    }else{
+        player.play();
+    }
 }
 
 // 开始 AB 复读
@@ -479,7 +514,7 @@ function repeatPlay() {
 	if(Math.abs( Mstatus['pointA']-Mstatus['pointB'] )<0.1){
 		//暂停
 		player.pause();
-		Mstatus.on*=-1;
+		Mstatus.on=-1;
 		//高亮提醒
 		show("<span class=red>Time between pointA and pointB is too short! Press C to continue.</span>")
 		return false;
@@ -647,11 +682,13 @@ window.onload = function () {
 		
 		//空格32/回车13控制着暂停与否
 		else if( [32,13].indexOf(key)!=-1 ){
+			event.preventDefault();
+			event.stopPropagation(); //防止事件继续传递给播放器内部的键盘监听器。
+
+			if (event.repeat) return false; //防止长按空格或 Enter 时连续触发播放状态切换。
+
 			togglePause();
-			if(key==32){ //阻止空格翻页 默认事件
-				event.preventDefault();
-				return false;
-			}
+			return false;
 		}
 
 		//ab复读，a记录a位置
@@ -680,10 +717,9 @@ window.onload = function () {
 		}
 		//ab复读，按c则continue，不再ab复读
 		//if ctrl+c, then do nothing
-		else if(key==67 & event.ctrlKey!=true){
-			show('[c] continue to play')
+		else if(key==67 && !event.ctrlKey){
+			show('[c] continue to play, exit AB repeat');
 			clearInterval(Mstatus.timer1) //清除定时器
-			Mstatus['on']=1;
 			player.play();
 		}
 
@@ -737,6 +773,7 @@ window.onload = function () {
 		}, false);
 	}
 
+	$('showHelp2').blur();
 };
 
 </script>
