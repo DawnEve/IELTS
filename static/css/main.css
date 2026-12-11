@@ -36,8 +36,7 @@ a:hover{text-decoration:underline}
 	color:#C80000;
 }
 a.red:hover{background:#C80000; color:white;}
-.small,
-.version{font-size:12px; color:orange;}
+.small{font-size:12px; color:orange;}
 
 a.external_link::before {
     background-color: deeppink;
@@ -162,7 +161,7 @@ blockquote.green{
 
 .footer {
     background: #000;
-    color: #fff;
+    color: #aaa;
     margin-top: 50px;
     padding: 20px 0;
     font-family: '微软雅黑';
@@ -174,6 +173,10 @@ blockquote.green{
 .footer a{
     font-weight: normal;
     color:#4F8A10;
+}
+
+.footer div{
+    line-height: 2em;
 }
 
 
