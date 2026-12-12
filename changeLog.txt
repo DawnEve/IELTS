@@ -699,6 +699,7 @@ en0.6.1-0@home fix VideoABplayer.html [2026/12/10]
 en0.6.1-1@home update mp4 filename [2026/12/10]
 en0.6.1-2@home 美化 footer.html [2026/12/11]
 en0.6.1-3@home 听力/ HP 4_19: 87% [2026/12/11]
+en0.6.1-4@home 修正mp4播放器文字 [2026/12/12]
 #
 #
 # update versioin in /static/footer.html
