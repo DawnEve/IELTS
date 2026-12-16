@@ -17,15 +17,21 @@ v0.2.3 上下箭头，去掉默认行为
 v0.2.4 add AB_tracker.js
 v0.2.5 update tracker
 v0.2.6 fix - 修复空格键需要按两次才能播放的问题 [2026.12.10]
-- 修复暂停状态、ready和计时刷新
-- 关闭 xgplayer 内置快捷键：keyShortcut: 'off'
-- 避免自定义键盘事件与播放器内置快捷键冲突
+	- 修复暂停状态、ready和计时刷新
+	- 关闭 xgplayer 内置快捷键：keyShortcut: 'off'
+	- 避免自定义键盘事件与播放器内置快捷键冲突
+v0.2.7 对齐音频版: 网页像音频一样显示 Repeats [2026.12.16]
+	- AB复读在状态区显示 Repeats 次数；
+	- 越界回A后兜底续播并防重复计数；
+	- timer0 时长保护、倍速DOM空值保护；
+	- 去掉预置pointA/pointB使默认首尾生效
+
 
 # 版本号需要修改2个地方：本记录，还有页面顶部
 
 bug:
 - 上下箭头和音频高低有冲突，不好解决。先单击视频下区域，再键盘控制上下键可转为控制播放速度。
-- 左右箭头快进快退时，网页进度百分比不变
+- 左右箭头快进快退时，网页进度百分比有时不变
 -->
   <style>
     .control-panel {
@@ -124,7 +130,7 @@ a:hover {text-decoration: underline;}
 <body>
 <div id='topTitle'>
 	<h2><a target=_blank href="/en" title="返回首页">Video ABplayer</a><span class=version>
-v0.2.6
+v0.2.7
 </span></h2>
 	<div class="hide">支持AB复读 听写神器</div>
 </div>
@@ -312,8 +318,8 @@ var Mstatus = {
     'ready': 0,
     'repeats': 0,
     'showButtons': -1,
-    'pointA': 0,
-    'pointB': 0,
+    //'pointA': 0,
+    //'pointB': 0,
 	'duration': 0,
 };
 
@@ -415,8 +421,10 @@ player.on('loadedmetadata', function () {
 });
 */
 player.on('canplay', function () {
-	Mstatus.ready = 1;
-	show('ready now, press Enter or Space key to play');
+	if(Mstatus.ready==0){            // 循环中重复触发时不再覆盖状态区
+		Mstatus.ready = 1;
+		show('ready now, press Enter or Space key to play');
+	}
 });
 
 
@@ -451,16 +459,18 @@ function initPlayer(videoUrl, isReport=1) {
     //player.on('ready', function () {
 		// 监视播放器状态
 		Mstatus['timer0']=setInterval(function(){
-			if(Mstatus.on==-1) return;
+			//if(Mstatus.on==-1) return;
 			//播放后才有duration
 			Mstatus.duration = player.duration;
 			var tm=player.currentTime;
-			var strTime='CurrentTime: '+digital(tm)+'s/'+ digital(Mstatus.duration)+'s('+ digital(tm/Mstatus.duration*100) +'%)'
+			if(Mstatus.duration && !isNaN(Mstatus.duration)){
+				var strTime='CurrentTime: '+digital(tm)+'s/'+ digital(Mstatus.duration)+'s('+ digital(tm/Mstatus.duration*100) +'%)'
 
-			//console.log("-->timer0-status: ", strTime); // status
+				//console.log("-->timer0-status: ", strTime); // status
 
-			if($('time').innerHTML!=strTime){
-				$('time').innerHTML=strTime
+				if($('time').innerHTML!=strTime){
+					$('time').innerHTML=strTime
+				}
 			}
 			//播放速度
 			var spd=player.playbackRate;
@@ -525,11 +535,19 @@ function repeatPlay() {
 
 	//开始播放
 	player.play();
+	Mstatus._looping=false; // 防止跳转生效前的多个轮询周期重复计数
 	Mstatus.timer1=setInterval(function(){
 		var ct=player.currentTime;
 		if(ct<Mstatus['pointA'] || ct >=Mstatus['pointB']){
 			//player.seek(Mstatus['pointA']);
 			player.currentTime = Mstatus['pointA'];
+			if(player.paused){ player.play(); }          // 兜底：暂停态也能续播
+			if(!Mstatus._looping){
+				Mstatus._looping=true;
+				show('AB Repeat again. Repeats: '+(++Mstatus.repeats)); // 对齐音频版
+			}
+		}else{
+			Mstatus._looping=false;
 		}
 	}, 300)
 }
@@ -554,8 +572,11 @@ function updatePlaybackRate(increment=0.05){
 	}, 300);
 
 	//右下角
-	var rate2=player.root.querySelector('.xgplayer-playbackrate')
-	rate2.getElementsByTagName("p")[0].textContent=`${newRate}x`;
+	var rate2=player.root && player.root.querySelector('.xgplayer-playbackrate')
+	if(rate2 && rate2.getElementsByTagName("p")[0]){
+		rate2.getElementsByTagName("p")[0].textContent=`${newRate}x`;
+	}
+
 }
 
 
