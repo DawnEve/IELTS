@@ -703,6 +703,7 @@ en0.6.1-4@home 修正mp4播放器文字 [2026/12/12]
 en0.6.1-5@home 听力/ HP 4_19: 96% [2026/12/14]
 en0.6.1-6@home fix VideoABplayer repeats [2026/12/16]
 	听力/ HP 4_20: 0%;
+en0.6.1-7@home enhence novelReader: xor加密; 消除段内换行 [2026/12/17]
 #
 #
 # update versioin in /static/footer.html

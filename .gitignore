@@ -10,3 +10,6 @@ __pycache__
 
 # not wechat html
 # reading/wechat/*.html
+
+# encrypted files
+*.bin.txt
