@@ -26,7 +26,7 @@ local: ielts.dawneve.cc
 
 ==================================== 单词基石
 背单词：英语国家13岁就达到2万单词了。
-/en/word.html
+/word/index.html
 
 
 1.本地基于文件的背单词工具 /wordKing/
@@ -36,7 +36,7 @@ local: ielts.dawneve.cc
 reading/dawnReader.html F12
 划词搜索, F12 console>>
 var s=document.createElement("script");s.src="https://ielts.dawneve.cc/wordKing/dawnDict.js";document.body.append(s);
-
+注：大概率本地不支持https，需要修改为http
 
 3.基于mysql的背单词工具 
 (1)远端开 docker 版的 mysql 服务, 端口 7070(Y) / 8070(J1):
@@ -84,7 +84,14 @@ http://dict.youdao.com/dictvoice?type=2&audio=repeat
 
 2. 小说
 哈利波特
+怦然心动
+
+隐身人
+时间机器
+
 动物农场
+美丽新世界
+
 傲慢与偏见
 指环王
 

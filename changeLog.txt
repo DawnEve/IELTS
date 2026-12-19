@@ -704,6 +704,8 @@ en0.6.1-5@home 听力/ HP 4_19: 96% [2026/12/14]
 en0.6.1-6@home fix VideoABplayer repeats [2026/12/16]
 	听力/ HP 4_20: 0%;
 en0.6.1-7@home enhence novelReader: xor加密; 消除段内换行 [2026/12/17]
+en0.6.1-8@home update ReadMe [2026/12/19]
+	调整目录: memo to /word/
 #
 #
 # update versioin in /static/footer.html
@@ -733,7 +735,7 @@ en0.6.1-7@home enhence novelReader: xor加密; 消除段内换行 [2026/12/17]
 
 |- word/  单词
 |- NCE/   新概念
-|- en/    * 公众号/英文杂志目录
+|- en/    * 公众号/英文杂志目录, 重要更新日志
 
 |- plan/    学习计划
 |- method/  学习方法 ing
@@ -759,7 +761,7 @@ file: D:\xampp\htdocs\IELTS
 
 百度统计 https://tongji.baidu.com/web/10000032076/trend/latest?siteId=18008118
   <script src="/static/js/tongji.js"></script>
-  $ find . | grep -v "\.git" | xargs  grep -n "tongji.js"  --color=auto 2>/dev/null
+  $ find . | grep -v "\.git" | grep -v "sql$" | xargs  grep -n "tongji.js"  --color=auto 2>/dev/null
 --------
 Windows to open:
 http://ielts.dawneve.cc/listening.html
