@@ -706,6 +706,8 @@ en0.6.1-6@home fix VideoABplayer repeats [2026/12/16]
 en0.6.1-7@home enhence novelReader: xor加密; 消除段内换行 [2026/12/17]
 en0.6.1-8@home update ReadMe [2026/12/19]
 	调整目录: memo to /word/
+en0.6.1-9@home rm old links: 4 main htmnl [2026/12/19]
+	like listening.html to listening/index.html
 #
 #
 # update versioin in /static/footer.html
@@ -764,7 +766,7 @@ file: D:\xampp\htdocs\IELTS
   $ find . | grep -v "\.git" | grep -v "sql$" | xargs  grep -n "tongji.js"  --color=auto 2>/dev/null
 --------
 Windows to open:
-http://ielts.dawneve.cc/listening.html
+http://ielts.dawneve.cc/listening/index.html
 http://y.biomooc.com:8000/file/audio/NCE3/新概念第三册.pdf
 http://y.biomooc.com:8000/list?fpath=./audio/NCE3/NCE3-MP3-En/
 
