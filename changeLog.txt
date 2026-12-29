@@ -708,6 +708,7 @@ en0.6.1-8@home update ReadMe [2026/12/19]
 	调整目录: memo to /word/
 en0.6.1-9@home rm old links: 4 main htmnl [2026/12/19]
 	like listening.html to listening/index.html
+en0.6.2-0@home add one Galgame txt by AI [2026/12/21]
 #
 #
 # update versioin in /static/footer.html
